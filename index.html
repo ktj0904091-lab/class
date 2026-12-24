@@ -142,12 +142,7 @@ body::before,body::after{opacity:.1}
 #slides .count{color:#6b7088}
 @media (max-aspect-ratio:1/1){#slides .nav{background:linear-gradient(rgba(245,246,251,0),#f5f6fb 35%)}}
 
-#snd{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:50;border:1px solid #d9dcea;background:rgba(255,255,255,.92);color:#0b0b14;
-  font:700 13px/1 inherit;font-family:inherit;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-#snd.on{background:#7a3df0;color:#fff;border-color:#7a3df0}
-@media (max-width:760px){#snd{top:auto;bottom:max(12px,env(safe-area-inset-bottom));right:12px;font-size:12px;padding:8px 12px}}
 
-body.launch #snd{display:none}
 body.launch{background:#0b0b10;overflow:hidden}
 body.launch::before,body.launch::after{display:none}
 #launch{position:fixed;inset:0;z-index:40;background:#0b0b10;display:flex;align-items:center;justify-content:center}
@@ -168,7 +163,6 @@ body.launch::before,body.launch::after{display:none}
 </head>
 <body>
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
-<button id="snd" aria-label="배경음 켜고 끄기" title="배경음 켜고 끄기">♪ 음악 재생</button>
 <div id="launch">
   <div class="phone">
     <button class="app" id="appIcon" aria-label="2학년 4반 앱 열기">
@@ -307,10 +301,9 @@ $("appIcon").onclick=()=>{
   setTimeout(()=>{launchEl.hidden=true;homeEl.hidden=false;document.body.classList.remove("launch");document.body.classList.add("home");window.scrollTo(0,0)},420);
 };
 
-const bgm=$("bgm"),snd=$("snd");bgm.volume=.5;let musicOn=true;
-function paintSnd(){const on=musicOn&&!bgm.paused;snd.textContent=on?"♪ 음악 끄기":"♪ 음악 재생";snd.classList.toggle("on",on)}
+const bgm=$("bgm");bgm.volume=.5;let musicOn=true;
+function paintSnd(){}
 function startMusic(){if(musicOn&&bgm.paused)bgm.play().then(paintSnd).catch(paintSnd)}
-snd.onclick=()=>{if(bgm.paused){musicOn=true;bgm.play().then(paintSnd).catch(paintSnd)}else{musicOn=false;bgm.pause();paintSnd()}};
 bgm.addEventListener("play",paintSnd);bgm.addEventListener("pause",paintSnd);
 
 </script>
