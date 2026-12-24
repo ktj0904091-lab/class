@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 친구들</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --text:#f4f5f8;--sub:#a3a8b5;
+  --pro:#8ab4f8;--con:#ff8a80;--path:#7ee2a8;--msg:#b69cff;
+}
+html,body{height:100%;background:#000;color:var(--text);overflow:hidden;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased}
+body::before,body::after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(120px);opacity:.14;pointer-events:none}
+body::before{background:#6a5cff;left:-25vmax;top:-30vmax}
+body::after{background:#00c2a8;right:-30vmax;bottom:-35vmax;opacity:.1}
+
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:3vh 3vw 2.5vh;gap:2vh}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:clamp(12px,1.8vh,16px);font-weight:600;letter-spacing:.08em}
+.top b{color:var(--text);font-weight:800}
+
+.grid{flex:1;min-height:0;display:grid;gap:clamp(10px,1.6vh,18px);
+  grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1.15fr 1fr;
+  grid-template-areas:"name pro con" "path msg msg"}
+.tile{position:relative;min-height:0;overflow:hidden;border-radius:clamp(20px,3vh,32px);padding:clamp(16px,3vh,32px);
+  display:flex;flex-direction:column;gap:1.4vh;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--c) 14%,#0d0d10) 0%,#0b0b0e 65%);
+  border:1px solid color-mix(in srgb,var(--c) 28%,#1a1a20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -25px color-mix(in srgb,var(--c) 45%,transparent);
+  opacity:0;transform:translateY(22px) scale(.98);
+  transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.show .tile{opacity:1;transform:none}
+.show .tile:nth-child(2){transition-delay:.08s}.show .tile:nth-child(3){transition-delay:.16s}
+.show .tile:nth-child(4){transition-delay:.24s}.show .tile:nth-child(5){transition-delay:.32s}
+.leave .tile{opacity:0;transform:translateY(-14px) scale(.98);transition-duration:.35s;transition-delay:0s}
+
+.tile .tag{display:inline-flex;align-items:center;gap:8px;font-size:clamp(12px,1.9vh,18px);font-weight:700;color:var(--c);letter-spacing:.04em}
+.tile .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.tile p{font-size:clamp(15px,2.8vh,30px);line-height:1.6;font-weight:500;color:var(--text);overflow:auto;white-space:pre-line;word-break:keep-all;scrollbar-width:none}
+
+.name{--c:#cfc6ff;grid-area:name;justify-content:space-between;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(182,156,255,.35),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(138,180,248,.28),transparent 60%),#0d0d12}
+.name .no{font-size:clamp(14px,2.2vh,22px);font-weight:700;color:var(--sub);letter-spacing:.2em}
+.name h1{font-size:clamp(40px,10vh,120px);line-height:1.05;font-weight:900;letter-spacing:-.02em;word-break:keep-all;
+  background:linear-gradient(120deg,#fff 20%,#d9d0ff 60%,#bfe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name .trait{margin-top:1.4vh;font-size:clamp(14px,2.6vh,28px);font-weight:600;color:#d9d6ee;line-height:1.4;word-break:keep-all}
+.pro{--c:var(--pro);grid-area:pro}.con{--c:var(--con);grid-area:con}
+.path{--c:var(--path);grid-area:path}.msg{--c:var(--msg);grid-area:msg}
+.path p{font-size:clamp(18px,3.6vh,38px);font-weight:700}
+.msg p{font-size:clamp(16px,3vh,34px)}
+
+.nav{display:flex;align-items:center;gap:14px}
+.nav button{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:999px;
+  height:clamp(32px,4.6vh,42px);padding:0 18px;font:600 clamp(12px,1.8vh,15px) inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.nav button:hover{background:rgba(255,255,255,.14)}
+.dots{flex:1;display:flex;gap:6px}
+.dots i{flex:1;max-width:60px;height:5px;border-radius:3px;background:#1d1d23;overflow:hidden;cursor:pointer;position:relative}
+.dots i b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#8ab4f8,#b69cff)}
+.dots i.done b{width:100%}
+
+@media (max-aspect-ratio:1/1){
+  .grid{grid-template-columns:1fr 1fr;grid-template-rows:1.1fr 1fr 1fr .8fr 1.2fr;
+    grid-template-areas:"name name" "pro pro" "con con" "path path" "msg msg"}
+  .grid{grid-template-rows:auto 1fr 1fr auto 1.2fr}
+  .name h1{font-size:clamp(36px,7vh,80px)}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span>OUR CLASS</span><span><b id="cur">1</b> / <span id="tot"></span></span></div>
+  <main class="grid" id="grid">
+    <section class="tile name"><span class="no" id="no"></span><div><h1 id="name"></h1><div class="trait" id="trait"></div></div></section>
+    <section class="tile pro"><span class="tag">성격의 장점</span><p id="pro"></p></section>
+    <section class="tile con"><span class="tag">성격의 단점</span><p id="con"></p></section>
+    <section class="tile path"><span class="tag">진로</span><p id="path"></p></section>
+    <section class="tile msg"><span class="tag">소개말</span><p id="msg"></p></section>
+  </main>
+  <div class="nav">
+    <button id="prev">← 이전</button><button id="play">일시정지</button><button id="next">다음 →</button>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+<script>
+// ▼ 여기만 수정하세요. 학생을 추가하려면 { } 블록을 복사하세요.
+const INTERVAL = 5000; // 한 명당 표시 시간(ms)
+const students = [
+  {name:"박준수", trait:"대체로 온화함", pro:"잘못 건들지 않으면 온화함", con:"잘못 건들면 사나워지고 싸가지 없음", path:"2학기가 다 지나기 전까지 전산직 공기업 혹은 대기업 취업하기", msg:"잘못 건들면 화를 부른다."},
+  {name:"권태준", trait:"밝고 긍정적이다", pro:"사소한 문제로 다투거나 기분 상하지 않는다", con:"사소한 것을 까먹는다", path:"특전사 체력검사 기준 만점 받기", msg:"매사에 밝고 부정적일 때가 없는 행복한 사람"},
+  {name:"김민지", trait:"성실함, 친절함, 완벽주의가 좀 있음", pro:"꼼꼼하다, 섬세하다, 착함", con:"완벽주의가 심해서 내 기준에 차지 않으면 새벽까지 하고 잠. 계획하고 실행하는 경우가 손에 꼽음.", path:"목표: 27년도 상반기에 취업하기, 네트워크 보완 교육 이수증 받기", msg:"옵치 힐러 포지션인데, 발로에서 타격대 연습 중인 사람 (난 아이소가 맞는 것 같다)"},
+  {name:"손종찬", trait:"조용함, 분석적임", pro:"호기심이 많다, 집중력이 좋다", con:"내성적이다", path:"진로: 데이터 프로그래머\n목표: 내년 학교 개학 전까지 ADsP, SQLD 자격증 따기", msg:"아무리 집중해도 해결할 수 없는 문제가 있다면, 그것은 집중력이 부족한 것이다."},
+  {name:"문석준", trait:"성실하다", pro:"꼼꼼하다", con:"미루는 습관이 있다", path:"게임 개발하기", msg:""},
+  {name:"김이삭", trait:"주도적임", pro:"다방면으로 아는 것이 많음", con:"고집 있음", path:"진로: 회사 취직\n목표: 방학 동안 자격증 6개", msg:"안녕하세요"},
+  {name:"정하준", trait:"온순하고 활발함", pro:"공감 잘함, 유머감각 있음, 집중력 좋음", con:"잠이 많다, 눈치가 없다.", path:"진로: 유도 지도자\n목표: 내년부터 유도의 메치기 본, 굳히기 본, 되치기 본 등을 공부한다. 생활스포츠 지도자 2급을 준비하며 20살이 되면 군대에 가서 주 3회 웨이트 트레이닝으로 기초 신체능력을 향상시킨다. 그리고 기본적인 유도 실력과 유도 대회에서의 스펙을 쌓는다.", msg:"유도 사랑해요. 다음 생에 기억이 없이 태어난다고 하더라도 유도 할 거예요."},
+  {name:"공상두", trait:"내성적, 감정적", pro:"뭐든 열심히 하려고 함", con:"선택에 시간이 오래 걸림", path:"진로: 금융공기업 취업\n목표: 실용글쓰기 준2급 따기", msg:""},
+  {name:"이창호", trait:"착함", pro:"롤체 잘함", con:"롤 못 함", path:"롤체 에메랄드 달성", msg:"롤체 비치팝 장인"},
+  {name:"임지수", trait:"활발하고 타인을 잘 챙겨주며 공감을 잘 해준다", pro:"공감을 잘 해주고 타인의 기분을 잘 생각해서 말한다", con:"주어진 일이 있으면 시간이 많이 든다", path:"겨울방학 동안 컴활 자격증 취득하기", msg:"항상 밝은 미소를 가졌다"},
+  {name:"공현서", trait:"여유롭고 세심하다", pro:"쉽게 포기하지 않는다, 재도전에 두려움이 없다", con:"너무 현실적이다", path:"혁신을 이끄는 빅데이터 개발자 되기", msg:"끈기를 잃지 않는 사람"},
+  {name:"유주찬", trait:"착하다", pro:"착함", con:"공부를 못함", path:"진로: 사무직\n목표: 컴활 엑셀", msg:"안녕하세요 유주찬입니다."},
+  {name:"김태준", trait:"내성적이고 성급하다", pro:"이해력이 뛰어나다", con:"다소 내향적인 성격으로 다른 사람에게 쉽게 다가가지 못한다", path:"공공기관 사무직을 목표로 하고 있다.", msg:"디지털인공지능경영과 반장을 맡고 있습니다. 잘 부탁드립니다."},
+  {name:"김지후 (농구부)"},
+  {name:"민승빈 (농구부)"},
+  {name:"오종현 (농구부)"},
+  {name:"황서진 (농구부)"}
+];
+students.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
+// ▲
+const $=id=>document.getElementById(id);
+const grid=$("grid");
+let i=0,playing=true,raf=null,start=0,elapsed=0,swapping=false;
+$("tot").textContent=students.length;
+const dots=$("dots");
+students.forEach((_,k)=>{const d=document.createElement("i");d.innerHTML="<b></b>";d.onclick=()=>jump(k);dots.appendChild(d)});
+const bars=[...dots.children];
+function fill(s){
+  $("no").textContent=String(i+1).padStart(2,"0");
+  $("name").textContent=s.name;$("trait").textContent=s.trait||"";$("pro").textContent=s.pro||"—";$("con").textContent=s.con||"—";
+  $("path").textContent=s.path||"—";$("msg").textContent=s.msg||"—";$("cur").textContent=i+1;
+  bars.forEach((b,k)=>{b.classList.toggle("done",k<i);b.firstChild.style.width=k<i?"100%":"0"});
+  setTimeout(fit,0);
+}
+function fit(){document.querySelectorAll(".tile p").forEach(p=>{p.style.fontSize="";let f=parseFloat(getComputedStyle(p).fontSize);while(p.scrollHeight>p.clientHeight+1&&f>11){f-=1;p.style.fontSize=f+"px"}})}
+window.addEventListener("resize",fit);
+function show(first){
+  const s=students[i];
+  if(first){fill(s);requestAnimationFrame(()=>grid.classList.add("show"));reset();return}
+  swapping=true;cancelAnimationFrame(raf);
+  grid.classList.remove("show");grid.classList.add("leave");
+  setTimeout(()=>{fill(s);grid.classList.remove("leave");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>grid.classList.add("show")));
+    swapping=false;reset()},380);
+}
+function reset(){elapsed=0;start=performance.now();cancelAnimationFrame(raf);if(playing)raf=requestAnimationFrame(tick)}
+function tick(t){
+  const p=Math.min((elapsed+t-start)/INTERVAL,1);
+  bars[i].firstChild.style.width=(p*100)+"%";
+  if(p>=1){go(1);return}
+  raf=requestAnimationFrame(tick);
+}
+function go(d){if(swapping)return;i=(i+d+students.length)%students.length;show()}
+function jump(k){if(swapping||k===i)return;i=k;show()}
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("play").onclick=()=>{
+  if(playing){elapsed+=performance.now()-start;cancelAnimationFrame(raf)}
+  else{start=performance.now();raf=requestAnimationFrame(tick)}
+  playing=!playing;$("play").textContent=playing?"일시정지":"재생";
+};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1);if(e.key===" "){e.preventDefault();$("play").click()}});
+show(true);
+</script>
+</body>
+</html>
